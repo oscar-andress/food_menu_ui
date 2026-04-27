@@ -1,0 +1,35 @@
+<div class="menu-container">
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading your culinary experience...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="menu" class="menu-content">
+    <header class="menu-header">
+      <h1 class="menu-title">{{ menu.menuTitle }}</h1>
+      <p class="menu-description">{{ menu.menuDescription }}</p>
+      <p class="menu-date">Created on: {{ menu.menuCreatedAt | date:'mediumDate' }}</p>
+    </header>
+
+    <main class="menu-items">
+      <h2 class="section-title">Explore Our Categories</h2>
+      <div class="grid-layout">
+        <div class="food-card" *ngFor="let foodType of menu.foodTypes; let i = index" [style.animationDelay]="(i * 0.1) + 's'">
+          <div class="card-icon">
+            <!-- abstract geometric icon, very modern looking -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-4m0 0V5m0 12h4m-4 0H8m4-12h4m-4 0H8"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <h3 class="food-type-name">{{ foodType.foodTypeName }}</h3>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
