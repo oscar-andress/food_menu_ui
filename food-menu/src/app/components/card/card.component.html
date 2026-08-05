@@ -1,0 +1,44 @@
+@if (!addCardOpt) {
+    <div 
+        class="card-base" 
+        [ngClass]="variant">
+        <div 
+            class="card-img-wrap"
+            [ngClass]="variant">
+            <img
+                class="card-img"
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"
+                [alt]="altName" />
+            <button class="card-edit-btn">
+                <lucide-angular [img]="PencilIcon" [size]="14"></lucide-angular>
+            </button>
+            <span class="visibility-badge">Visible</span>
+        </div>
+        <div class="card-body">
+            <div class="card-header">
+                <p class="card-name">{{ name }}</p>
+                <p class="card-price">${{ price | number:'1.2-2' }}</p>
+            </div>
+            <p class="card-desc">{{ description }}</p>
+            @if (isClient()) {
+                <app-chip
+                    [items]="items">
+                </app-chip>
+                <app-btn
+                    class="add-to-cart-btn"
+                    [icon]="PlusIcon"
+                    (onClick)="addToCart()">
+                    Add
+                </app-btn>
+            }
+        </div>
+    </div>
+}
+
+@if (addCardOpt) {
+    <button class="card-base add-card" (click)="addCard()">
+        <lucide-angular [img]="PlusIcon" [size]="28" class="add-icon"></lucide-angular>
+        <span class="add-label">Add dish</span>
+        <span class="add-sub">Add to {{ addCardOptName }}</span>
+    </button>
+}

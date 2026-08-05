@@ -1,0 +1,13 @@
+<div class="filter-chips">
+    @for (filter of filterOptions; track $index) {
+        <button  
+        class="chip chip-category" 
+        [class.active]="activeFilters().includes(filter)"
+        (click)="setFilter(filter)">
+        {{ filter }}
+        </button>
+    }
+    @empty {
+        <span class="empty-text">No categories available.</span>
+    }
+</div>

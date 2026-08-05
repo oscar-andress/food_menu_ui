@@ -1,0 +1,89 @@
+<div class="orders-container">
+
+  <app-top-header
+    title="DEVOS"
+    [showBackButton]="true"
+    [showCartButton]="false"
+    (leftAction)="goToMenu()">
+  </app-top-header>
+
+  <!-- CURRENT ORDER HEADER -->
+  <div class="section-header">
+    <h1 class="section-title">Current Order</h1>
+    @if (orderDetailsCount() > 0) {
+      <span class="badge-count">{{ orderDetailsCount() }} Items</span>
+    }
+  </div>
+
+  <!-- SUCCESS BANNER -->
+  @if (isOrdered()) {
+    <div class="success-banner">
+      <div class="success-icon-wrap">
+        <lucide-icon [img]="CircleCheck" [size]="40" class="success-icon"></lucide-icon>
+      </div>
+      <h2 class="success-title">¡Saved Order!</h2>
+      @if (orderNumber()) {
+        <span class="success-order-number">Order-{{ orderNumber() }}</span>
+      }
+      <p class="success-sub">Thanks for your order. We are cooking it with love.</p>
+      <button class="go-menu-btn" (click)="goToMenu()">Back to Menu</button>
+    </div>
+  }
+
+  <!-- EMPTY STATE -->
+  @if (orderDetails().length === 0 && !isOrdered()) {
+    <div class="empty-state">
+      <span class="empty-icon"> <lucide-icon [img]="UtensilsCrossed" [size]="38"></lucide-icon> </span>
+      <p class="empty-text">No orders</p>
+      <p class="empty-sub">Go back to the menu and add something delicious!</p>
+      <button class="go-menu-btn" (click)="goToMenu()">Browse Menu</button>
+    </div>
+  }
+
+  <!-- ORDER ITEMS -->
+  @if (orderDetails().length > 0) {
+    <div class="order-items">
+      @for (item of orderDetails(); track item.foodId) {
+        <div class="order-card">
+          <img [src]="item.imageUrl" [alt]="item.name" class="item-img" />
+          <div class="item-info">
+            <span class="item-name">{{ item.name }}</span>
+            <span class="item-desc">{{ item.description }}</span>
+            <span class="item-price">${{ item.price.toFixed(2) }}</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" (click)="decrement(item.foodId)">−</button>
+            <span class="qty-value">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="increment(item.foodId)">+</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="summary-card">
+      <h2 class="summary-title">Order Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ subtotal().toFixed(2) }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax (12%)</span>
+        <span>${{ taxes().toFixed(2) }}</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <span class="total-amount">${{ total().toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <!-- CONFIRM BUTTON -->
+    <div class="confirm-wrapper">
+      <button class="confirm-btn" (click)="confirmOrder()">Confirm Order</button>
+    </div>
+  }
+
+  <app-footer></app-footer>
+
+</div>

@@ -1,0 +1,76 @@
+/* TOP HEADER BAR */
+.top-header {
+  height: 60px;
+  background-color: #ffffff;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* CENTER TITLE */
+.header-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-light);
+  letter-spacing: 1px;
+  flex: 1;
+  text-align: center;
+}
+
+/* ICON (hamburger / cart static) */
+.icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+}
+
+.cart-icon {
+  color: var(--primary-light);
+}
+
+/* BACK BUTTON */
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #333;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+  line-height: 1;
+}
+
+.back-btn:hover {
+  background-color: #f0e6e0;
+}
+
+/* CART BUTTON (interactive, with badge) */
+.cart-btn {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background-color: var(--primary-light);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

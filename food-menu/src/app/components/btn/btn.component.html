@@ -1,0 +1,22 @@
+<button
+  [type]="type"
+  [class]="class" 
+  [ngClass]="variant"
+  [disabled]="disabled || isLoading"
+  (click)="handleClick($event)"
+>
+  <!-- 1. Optional Loading Spinner -->
+   @if (isLoading) {
+    <div class="spinner-icon">⏳</div>
+   }
+
+  <!-- 2. Optional Lucide Icon (Hides when loading) -->
+  @if (icon && !isLoading) {
+    <lucide-icon [img]="icon" [size]="15" class="btn-icon"></lucide-icon>
+  }
+
+  <!-- 3. The Button Text (Projected Content) -->
+  <span class="btn-text">
+    <ng-content></ng-content>
+  </span>
+</button>

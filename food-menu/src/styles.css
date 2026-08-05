@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  height: 100%;
+  /* Reserve scrollbar space at all times so fixed/flex elements
+     don't shift when a scrollbar appears or disappears on navigation */
+  scrollbar-gutter: stable;
+}
+
+:root {
+  --primary: #b23a0f;
+  --primary-light: #f4511e;
+  --primary-lighter: #c62828;
+  --bg-color: #Fdfbf9;
+  --sidebar-bg: #F8EFEA;
+  --text-dark: #1a1a1a;
+  --text-muted: #666;
+  --border-color: #e5dcd6;
+}

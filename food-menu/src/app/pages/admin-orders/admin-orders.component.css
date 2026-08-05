@@ -1,0 +1,295 @@
+/* ─── VARS ─────────────────────────────────────────── */
+:host {
+  display: block;
+}
+
+/* ─── LAYOUT ─────────────────────────────────────── */
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  background-color: var(--bg-color);
+  overflow: hidden;
+}
+
+/* ─── SIDEBAR ─────────────────────────────────────── */
+
+
+.new-special-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.new-special-btn:hover {
+  background-color: #8e2b0a;
+}
+
+/* ─── MAIN CONTENT ─────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 24px 32px;
+  gap: 24px;
+  min-height: 0;
+}
+
+/* ─── ORDERS LIST SECTION ─────────────────────────────────────── */
+.orders-list-section {
+  flex: 1;
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.orders-list-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+
+.filters-container {
+  padding: 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: visible;
+}
+
+/* ─── TABLE VIEW ─────────────────────────────────────── */
+.orders-table-container {
+  flex: 1;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th {
+  text-align: left;
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.orders-table td {
+  padding: 16px 24px;
+  font-size: 14px;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.orders-table tr:hover {
+  background-color: rgba(0,0,0,0.02);
+}
+
+.orders-table tr.selected {
+  background-color: rgba(244, 81, 30, 0.05);
+}
+
+.order-num {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.order-count {
+  font-size: 10px;
+}
+
+.order-total {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.pending, .status-badge.urgent {
+  background-color: #fce4dc;
+  color: var(--primary);
+}
+
+.status-badge.preparing, .status-badge.preparing {
+  background-color: #e4e8ff;
+  color: #3932c2;
+}
+
+.status-badge.completed, .status-badge.completed {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge.ready, .status-badge.ready {
+  background-color: #f0e6e0;
+  color: var(--text-muted);
+}
+
+.empty-table {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px !important;
+}
+
+/* .scroll-sentinel {
+  height: 1px;
+  width: 100%;
+} */
+
+.loading-indicator {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.load-more-container {
+  padding: 24px;
+  text-align: center;
+}
+
+.load-more-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.load-more-btn:hover {
+  background-color: #8e2b0a;
+}
+
+/* ─── RIGHT PANEL ─────────────────────────────────────── */
+
+
+
+/* ─── MOBILE ONLY HELPERS ─────────────────────────────────────── */
+.mobile-only {
+  display: none !important;
+}
+
+/* ─── RESPONSIVE: MOBILE & TABLET ─────────────────────────────────────── */
+@media (max-width: 992px) {
+  .desktop-only {
+    display: none !important;
+  }
+  
+  .mobile-only {
+    display: flex !important;
+  }
+  
+  .subtitle.mobile-only {
+    display: block !important;
+  }
+
+  /* Sidebar transforms to off-canvas */
+  
+  .dashboard-content {
+    padding: 0;
+  }
+  
+  .orders-list-section {
+    border-radius: 0;
+    border: none;
+    background-color: transparent;
+  }
+
+  /* Mobile cards */
+  .orders-cards-container {
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .order-card {
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 16px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .card-header .order-num {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+  }
+
+  .table-info {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .order-total {
+    font-size: 20px;
+    color: var(--primary);
+  }
+
+  .view-btn {
+    background-color: #6d4c41; /* Dark brown from design */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Right Panel -> Bottom Sheet */
+}

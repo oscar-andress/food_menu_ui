@@ -1,0 +1,317 @@
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <app-top-bar></app-top-bar>
+
+    <div class="editor-content">
+
+      <!-- LEFT / MAIN PANEL -->
+      <section class="editor-main">
+
+        <!-- Page header -->
+        <app-page-header>
+          <ng-container subtitle>KITCHEN CONSOLE</ng-container>
+          <ng-container title>Menu editor</ng-container>
+          <ng-container description>Manage and publish your dishes.</ng-container>
+        </app-page-header>
+
+        <!-- Categories -->
+        <div class="categories-section">
+          <div class="categories-row">
+            <span class="section-label">Categorías</span>
+          </div>
+          <app-filter-chip
+            [filterOptions]="categories.map(cat => cat.foodTypeName)"
+            [allValue]="activeCategory()?.foodTypeName"
+            (onClick)="onClickCategory($event[0])">
+          </app-filter-chip>
+        </div>
+
+        <!-- Foods list -->
+        <div class="foods-section">
+          @if (activeCategory()) {
+            <div class="foods-header">
+              <h3 class="foods-title">{{ activeCategory()!.foodTypeName }}</h3>
+              <span class="foods-count">{{ foods.length }} item{{ foods.length !== 1 ? 's' : '' }}</span>
+            </div>
+          }
+
+          @if (isLoading()) {
+            <div class="loading-indicator">Cargando platillos…</div>
+          } @else {
+
+            <!-- DESKTOP: card grid -->
+            <app-grid
+              variant="food-admin desktop-only">
+              @for (food of foods; track food.foodId; let last = $last) {
+                <app-card
+                  variant="food-admin"
+                  [altName]="food.foodName"
+                  [name]="food.foodName"
+                  [items]="getfoodIngredientNames(food.ingredients)"
+                  [price]="food.foodPrice">
+                </app-card>
+                @if (last) {
+                  <app-card
+                    [addCardOpt]="last"
+                    [addCardOptName]="activeCategory()!.foodTypeName"
+                    (onclick)="openAddPanel()">
+                  </app-card>
+                }
+              }
+            </app-grid>
+            @if (!isLoading()) {
+            <div 
+              appInfiniteScrollDirective 
+              (scrolled)="tryLoad()">
+            </div>
+  }
+
+            <!-- MOBILE: list -->
+            <div class="foods-list mobile-only">
+              @for (food of foods; track food.foodId) {
+                <div class="food-list-item">
+                  <div class="food-list-img-wrap">
+                    <img
+                      class="food-list-img"
+                      src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400"
+                      [alt]="food.foodName" />
+                    <span class="visibility-label">VISIBLE</span>
+                  </div>
+                  <div class="food-list-info">
+                    <p class="food-list-name">{{ food.foodName }}</p>
+                    <p class="food-list-price">${{ food.foodPrice | number:'1.2-2' }}</p>
+                  </div>
+                  <button class="food-list-edit">
+                    <lucide-angular [img]="PencilIcon" [size]="16"></lucide-angular>
+                  </button>
+                </div>
+              }
+              @if (foods.length === 0 && !isLoading()) {
+                <div class="empty-list">No hay platillos en esta categoría.</div>
+              }
+            </div>
+          }
+        </div>
+
+      </section>
+
+      <!-- RIGHT PANEL: Edit/Add form (desktop) -->
+      @if (isPanelOpen()) {
+        <aside class="edit-panel desktop-only">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Agregar Platillo</h3>
+              <p class="panel-sub">Categoría: {{ activeCategory()?.foodTypeName }}</p>
+            </div>
+            <button class="panel-close-btn" (click)="closePanel()">
+              <lucide-angular [img]="XIcon" [size]="18"></lucide-angular>
+            </button>
+          </div>
+
+          <div class="panel-body">
+
+            <!-- Food Name -->
+            <div class="form-group">
+              <label class="form-label">Nombre del Platillo <span class="required">*</span></label>
+              <input
+                class="form-input"
+                type="text"
+                placeholder="Ej. La Grand Trufa"
+                [(ngModel)]="form.foodName"
+                maxlength="100" />
+            </div>
+
+            <!-- Price + Status row -->
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label class="form-label">Precio <span class="required">*</span></label>
+                <div class="price-input-wrap">
+                  <span class="price-prefix">$</span>
+                  <input
+                    class="form-input price-input"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0.00"
+                    [(ngModel)]="form.foodPrice" />
+                </div>
+              </div>
+              <div class="form-group flex-1">
+                <label class="form-label">Estado</label>
+                <select class="form-select" [(ngModel)]="form.active">
+                  <option [ngValue]="true">Visible en Menú</option>
+                  <option [ngValue]="false">Oculto</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ingredients -->
+            <div class="form-group">
+              <div class="ingredients-label-row">
+                <label class="form-label">Ingredientes <span class="required">*</span></label>
+                <button class="add-ingredient-btn" type="button" (click)="addIngredientTag()">
+                  + Añadir
+                </button>
+              </div>
+              <div class="ingredient-input-row">
+                <input
+                  class="form-input"
+                  type="text"
+                  placeholder="UUID del ingrediente (Enter para añadir)"
+                  [(ngModel)]="form.ingredientInput"
+                  (keydown)="handleIngredientKeydown($event)" />
+              </div>
+              @if (form.ingredientTags.length > 0) {
+                <div class="ingredient-tags">
+                  @for (id of form.ingredientTags; track id) {
+                    <div class="ingredient-tag">
+                      <lucide-angular [img]="GripIcon" [size]="12" class="grip-icon"></lucide-angular>
+                      <span class="tag-id" [title]="id">{{ shortId(id) }}</span>
+                      <button class="tag-remove" type="button" (click)="removeIngredient(id)">×</button>
+                    </div>
+                  }
+                </div>
+              }
+              @if (form.ingredientIds.length === 0) {
+                <p class="form-hint">Pega el UUID de cada ingrediente y presiona Enter o "+ Añadir".</p>
+              }
+            </div>
+
+            <!-- Feedback messages -->
+            @if (saveError()) {
+              <div class="alert alert-error">{{ saveError() }}</div>
+            }
+            @if (saveSuccess()) {
+              <div class="alert alert-success">¡Platillo guardado con éxito!</div>
+            }
+
+          </div>
+
+          <div class="panel-footer">
+            <button class="btn-discard" (click)="closePanel()" [disabled]="isSaving()">
+              Descartar
+            </button>
+            <button
+              class="btn-save"
+              (click)="saveFood()"
+              [disabled]="!isFormValid() || isSaving()">
+              {{ isSaving() ? 'Guardando…' : 'Guardar Cambios' }}
+            </button>
+          </div>
+        </aside>
+      }
+
+    </div><!-- /editor-content -->
+
+  </main>
+
+</div><!-- /admin-layout -->
+
+<!-- MOBILE: FAB to open bottom sheet -->
+<button class="fab mobile-only" (click)="openAddPanel()" [class.hidden]="isPanelOpen()">
+  <lucide-angular [img]="PlusIcon" [size]="24"></lucide-angular>
+</button>
+
+<!-- MOBILE: Bottom sheet add form -->
+@if (isPanelOpen()) {
+  <div class="bottom-sheet-overlay mobile-only" (click)="closePanel()"></div>
+  <div class="bottom-sheet mobile-only">
+
+    <div class="sheet-handle"></div>
+
+    <div class="panel-header">
+      <div>
+        <h3 class="panel-title">Agregar Platillo</h3>
+        <p class="panel-sub">{{ activeCategory()?.foodTypeName }}</p>
+      </div>
+      <button class="panel-close-btn" (click)="closePanel()">
+        <lucide-angular [img]="XIcon" [size]="18"></lucide-angular>
+      </button>
+    </div>
+
+    <div class="panel-body">
+
+      <div class="form-group">
+        <label class="form-label">Nombre del Platillo <span class="required">*</span></label>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="Ej. La Grand Trufa"
+          [(ngModel)]="form.foodName"
+          maxlength="100" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label class="form-label">Precio <span class="required">*</span></label>
+          <div class="price-input-wrap">
+            <span class="price-prefix">$</span>
+            <input
+              class="form-input price-input"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              [(ngModel)]="form.foodPrice" />
+          </div>
+        </div>
+        <div class="form-group flex-1">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="form.active">
+            <option [ngValue]="true">Visible en Menú</option>
+            <option [ngValue]="false">Oculto</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="ingredients-label-row">
+          <label class="form-label">Ingredientes <span class="required">*</span></label>
+          <button class="add-ingredient-btn" type="button" (click)="addIngredientTag()">+ Añadir</button>
+        </div>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="UUID del ingrediente"
+          [(ngModel)]="form.ingredientInput"
+          (keydown)="handleIngredientKeydown($event)" />
+        @if (form.ingredientTags.length > 0) {
+          <div class="ingredient-tags">
+            @for (id of form.ingredientTags; track id) {
+              <div class="ingredient-tag">
+                <span class="tag-id" [title]="id">{{ shortId(id) }}</span>
+                <button class="tag-remove" type="button" (click)="removeIngredient(id)">×</button>
+              </div>
+            }
+          </div>
+        }
+        @if (form.ingredientIds.length === 0) {
+          <p class="form-hint">Pega el UUID de cada ingrediente y presiona Enter.</p>
+        }
+      </div>
+
+      @if (saveError()) {
+        <div class="alert alert-error">{{ saveError() }}</div>
+      }
+      @if (saveSuccess()) {
+        <div class="alert alert-success">¡Platillo guardado con éxito!</div>
+      }
+
+    </div>
+
+    <div class="panel-footer">
+      <button class="btn-discard" (click)="closePanel()" [disabled]="isSaving()">Descartar</button>
+      <button
+        class="btn-save"
+        (click)="saveFood()"
+        [disabled]="!isFormValid() || isSaving()">
+        {{ isSaving() ? 'Guardando…' : 'Guardar Cambios' }}
+      </button>
+    </div>
+  </div>
+}

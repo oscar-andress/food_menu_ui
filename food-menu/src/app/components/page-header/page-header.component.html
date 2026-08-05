@@ -1,0 +1,22 @@
+<div class="page-header">
+    <div>
+        <span class="page-subtitle mobile-only">
+            <ng-content select="[subtitle]"></ng-content>
+        </span>
+        <h2 class="page-title">
+            <ng-content select="[title]"></ng-content>
+        </h2>
+        <p class="page-desc desktop-only">
+            <ng-content select="[description]"></ng-content>
+        </p>
+    </div>
+
+    @if (liveCount) {
+        <div>
+            <span class="live-badge"><span class="dot"></span> 
+                {{liveCount + ' ' +titleCount}}
+            </span> 
+        </div>
+    }
+
+</div>

@@ -1,0 +1,13 @@
+<div class="bottom-nav">
+    <div class="nav-item" [class.active]="activeItem === 'menu'" (click)="goToMenu()">
+        <lucide-icon [img]="ChefHat"></lucide-icon>
+        <span>Menu</span>
+    </div>
+    <div class="nav-item" [class.active]="activeItem === 'orders'" (click)="goToOrders()">
+        <lucide-icon [img]="NotepadText"></lucide-icon>
+        <span>Orders</span>
+        @if(orderCount > 0){
+            <span class="cart-badge">{{orderCount}}</span>
+        }
+    </div>
+</div>

@@ -1,0 +1,49 @@
+ <!-- SIDEBAR (Desktop) -->
+  <aside class="sidebar" [class.open]="isMobileSidebarOpen()">
+    <div class="sidebar-header">
+      <div class="brand-text">
+        <h2>{{menu()?.menuDescription}}</h2>
+        <p>Kitchen Console</p>
+      </div>
+      <button class="close-sidebar-btn" (click)="toggleMobileSidebar()">✕</button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link">
+        <lucide-angular [img]="LayoutDashboard" [size]="15"></lucide-angular>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/menus/admin/550e8400-e29b-41d4-a716-446655440000/orders"
+         routerLinkActive="active" 
+         class="nav-link">
+        <lucide-icon [img]="NotepadText" [size]="15"></lucide-icon>
+        <span>Live Orders</span>
+      </a>
+      <a routerLink="/menus/admin/550e8400-e29b-41d4-a716-446655440000/editor"
+         routerLinkActive="active"
+         class="nav-link">
+        <lucide-angular [img]="UtensilsCrossedIcon" [size]="15"></lucide-angular>
+        <span>Menu Editor</span>
+      </a>
+      <!-- <a href="#" class="nav-link"><span class="icon">📈</span> Analytics</a>
+      <a href="#" class="nav-link"><span class="icon">👥</span> Staff</a> -->
+    </nav>
+    
+    <div class="sidebar-footer">
+      <div class="action-buttons">
+        <app-btn
+          class="action-btn"
+          variant="primary"
+          [icon]="CirclePlusIcon">
+          New Special
+        </app-btn>
+      </div>
+      <a href="#" class="nav-link"><span class="icon">❓</span> Support</a>
+      <a href="#" class="nav-link"><span class="icon">🚪</span> Logout</a>
+    </div>
+  </aside>
+
+  <!-- OVERLAY FOR MOBILE SIDEBAR -->
+   @if (isMobileSidebarOpen()) {
+    <div class="sidebar-overlay" (click)="toggleMobileSidebar()"></div>
+   }

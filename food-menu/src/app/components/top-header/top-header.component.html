@@ -1,0 +1,25 @@
+<div class="top-header">
+
+  <!-- LEFT: back button or hamburger icon -->
+  <!-- @if (showBackButton) {
+    <button class="back-btn" (click)="leftAction.emit()">←</button>
+  } @else {
+    <button class="icon" (click)="leftAction.emit()">☰</button>
+  } -->
+
+  <!-- CENTER: title / brand -->
+  <span class="header-title">{{ title }}</span>
+
+  <!-- RIGHT: cart button with optional badge -->
+  <!-- @if (showCartButton) {
+    <button class="cart-btn" (click)="cartClick.emit()">
+      <lucide-icon [img]="ChefHat"></lucide-icon>
+      @if (cartCount > 0) {
+        <span class="cart-badge">{{ cartCount }}</span>
+      }
+    </button>
+  } @else {
+    <span class="icon cart-icon">📋</span>
+  } -->
+
+</div>

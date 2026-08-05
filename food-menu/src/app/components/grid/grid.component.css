@@ -1,0 +1,37 @@
+/* :host {
+  display: contents;
+} */
+
+/* ─── DESKTOP CARD GRID ─────────────────────────────────────── */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid.food-admin {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.grid.food-client {
+  grid-template-columns: repeat(auto-fill, minmax(400px, 3fr));
+}
+
+@media (max-width: 992px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* Tablet */
+/* @media (min-width: 600px) {
+  .grid.food-admin {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+} */
+
+/* Desktop */
+/* @media (min-width: 1200px) {
+  .food-items {
+    grid-template-columns: repeat(auto-fill, minmax(450px, 3fr));
+  }
+} */

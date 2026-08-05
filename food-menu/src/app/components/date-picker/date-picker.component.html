@@ -1,0 +1,23 @@
+<div class="date-selector-wrapper">
+    <div class="date-selector" (click)="toggleDatePicker()">
+        <lucide-icon [img]="CalendarDays"></lucide-icon>
+        <span>{{ getDisplayDateRange() }}</span>
+        <span class="icon arrow" [class.rotated]="showDatePicker()">▼</span>
+    </div>
+
+    @if (showDatePicker()) {
+        <div class="date-picker-dropdown">
+            <div class="date-picker-row">
+                <div class="date-field">
+                <label>From</label>
+                <input type="date" [value]="startDateString" (change)="onStartDateChange($any($event.target).value)" />
+                </div>
+                <div class="date-field">
+                <label>To</label>
+                <input type="date" [value]="endDateString" (change)="onEndDateChange($any($event.target).value)" />
+                </div>
+            </div>
+            <button class="apply-btn" (click)="applyDateRange()">Apply</button>
+        </div>
+    }
+</div>

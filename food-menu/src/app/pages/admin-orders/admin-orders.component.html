@@ -1,0 +1,112 @@
+<div class="admin-layout">
+
+  <app-sidebar></app-sidebar>
+  
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    
+    <!-- TOP BAR (Mobile mainly, but visible on desktop as search/header) -->
+    <app-top-bar></app-top-bar>
+
+    <div class="dashboard-content">
+      
+      <!-- ORDERS LIST AREA -->
+      <div class="orders-list-section">
+          <app-page-header
+            [liveCount]="ordersPage()?.totalElements"
+            titleCount="Orders">
+            <ng-container subtitle>KITCHEN CONSOLE</ng-container>
+            <ng-container title>Active Orders</ng-container>
+            <ng-container description>Manage, print and complete your orders.</ng-container>
+          </app-page-header>
+
+        <div class="filters-container">
+          <app-date-picker (apply)="applyDateRange($event)"></app-date-picker>
+          <app-filter-chip
+            [filterOptions]="orderFilters"
+            [allValue]="OrderStatus.ALL" 
+            (onClick)="applySetFilter($event)"></app-filter-chip>
+        </div>
+
+        <!-- DESKTOP TABLE VIEW -->
+        <div class="orders-table-container desktop-only">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Order Number</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (order of filteredOrders; track order.orderId; let i = $index) {
+                <tr
+                    (click)="selectOrder(order)"
+                    [class.selected]="selectedOrder()?.orderId === order.orderId">
+                  <td><span class="order-count">{{i+1}}</span></td>
+                  <td class="order-num">ORDER-{{ order.orderNumber }}</td>
+                  <td>{{ order.orderDate | date:'dd MMMM yyyy, hh:mm a' }}</td>
+                  <td><span class="status-badge" [ngClass]="order.status.toLowerCase()">{{ order.status }}</span></td>
+                  <td class="order-total">${{ order.orderTotal.toFixed(2) }}</td>
+                </tr>
+              }
+              @if (filteredOrders.length == 0) {
+                <tr>
+                  <td colspan="5" class="empty-table">No orders found for this period.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <!-- <div #desktopSentinel class="scroll-sentinel"></div> -->
+          <div 
+            class="scroll-sentinel" 
+            appInfiniteScrollDirective 
+            (scrolled)="tryLoadMore()">
+          </div>
+          @if (isLoading()) {
+            <div class="loading-indicator">Loading more orders...</div>
+          }
+        </div>
+
+        <!-- MOBILE CARDS VIEW -->
+        <div class="orders-cards-container mobile-only">
+          <div class="order-card" *ngFor="let order of filteredOrders">
+            <div class="card-header">
+              <div>
+                <span class="order-num">ORDER-{{ order.orderNumber }}</span>
+                <span class="table-info">Table 12 • {{ order.orderDetails.length }} items</span>
+              </div>
+              <span class="status-badge urgent" *ngIf="order.status === 'PENDING'">URGENT (14M)</span>
+              <span class="status-badge" [ngClass]="order.status.toLowerCase()" *ngIf="order.status !== 'PENDING'">{{ order.status }}</span>
+            </div>
+            <div class="card-footer">
+              <span class="order-total">${{ order.orderTotal.toFixed(2) }}</span>
+              <button class="view-btn" (click)="selectOrder(order)">View Items</button>
+            </div>
+          </div>
+          @if (filteredOrders.length === 0) {
+            <div class="empty-cards">
+              No orders found.
+            </div>
+          }
+
+          <!-- <div #mobileSentinel class="scroll-sentinel"></div> -->
+          <div 
+            class="scroll-sentinel" 
+            appInfiniteScrollDirective 
+            (scrolled)="tryLoadMore()">
+          </div>
+          @if (isLoading()) {
+            <div class="loading-indicator">Loading more orders...</div>
+          }
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL / BOTTOM SHEET (ORDER DETAILS) -->
+      <app-orders-detail (completeOrPrintOrder)="onCompleteOrPrintOrder($event)"></app-orders-detail>
+
+    </div>
+  </main>
+</div>

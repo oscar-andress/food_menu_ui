@@ -1,0 +1,92 @@
+<div class="order-details-panel" [class.open]="selectedOrder()">
+    <div class="panel-overlay" (click)="closeOrderDetails()"></div>
+
+    @if (!selectedOrder()) {
+        <div class="panel-content">
+            <div class="panel-header">
+                <div class="panel-title-area">
+                <span class="subtitle desktop-only">SELECT AN ORDER</span>
+                </div>
+            </div>
+        </div>
+    }
+    
+    @if (selectedOrder()) {
+        <div class="panel-content">
+            <div class="panel-header">
+                <div class="panel-title-area">
+                <span class="subtitle desktop-only">Selected Order</span>
+                <span class="subtitle mobile-only">#ORDER-{{ selectedOrder()?.orderNumber }}</span>
+                <h2 class="desktop-only">#ORDER-{{ selectedOrder()?.orderNumber }}</h2>
+                </div>
+                <button class="close-btn" (click)="closeOrderDetails()">✕</button>
+            </div>
+            
+            <div class="customer-info desktop-only">
+                <span class="icon">👤</span> Eleanor Shellstrop — Table 4
+            </div>
+
+            <div class="items-list">
+                <h3 class="desktop-only">ORDER ITEMS</h3>
+                @for (detail of selectedOrder()?.orderDetails; track detail.orderDetailId) {
+                    <div class="order-item">
+                        <img [src]="getFoodImage(detail)" class="item-img" />
+                        <div class="item-info">
+                            <div class="item-title-row">
+                            <span class="item-name">{{ getFoodName(detail) }}</span>
+                            <span class="item-price">{{ detail.price | currency:'USD':'symbol':'1.2-2' }}</span>
+                            </div>
+                            <span class="item-qty">x{{ detail.quantity }} • {{ (detail.price * detail.quantity) | currency:'USD':'symbol':'1.2-2' }} USD</span>
+                            <!-- Mocking badge since API doesn't have it -->
+                            @if (detail.price > 50) {
+                                <span class="chef-badge">CHEF'S KISS</span>
+                            }
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="kitchen-notes">
+                <div class="notes-header">
+                <lucide-icon [img]="ScrollText" [size]="15"/> KITCHEN NOTES
+                </div>
+                <p>"Extra dressing on the side for the salad, please. No onions in the beef."</p>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-row">
+                <span>Subtotal</span>
+                <span>{{ selectedOrder()!.orderSubtotal | currency:'USD':'symbol':'1.2-2' }}</span>
+                </div>
+                <div class="summary-row">
+                <span>Tax ({{ 0.12 | percent:'1.0'}} )</span>
+                <span>{{ (selectedOrder()!.orderTax) | currency:'USD':'symbol':'1.2-2' }}</span>
+                </div>
+                <div class="total-row">
+                <span>Total</span>
+                <span class="total-amount">{{ (selectedOrder()!.orderTotal) | currency:'USD':'symbol':'1.2-2'}}</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <app-btn
+                    class="action-btn"
+                    variant="outline"
+                    [icon]="Printer"
+                    (onClick)="onCompleteOrPrintOrder(OrderStatus.PREPARING)">
+                    Print Order
+                </app-btn>
+
+                <app-btn
+                    class="action-btn"
+                    variant="primary"
+                    [icon]="Receipt"
+                    [disabled]="orderCompleted()"
+                    (onClick)="onCompleteOrPrintOrder(OrderStatus.COMPLETED)">
+                    Complete
+                </app-btn>
+            </div>
+        </div>
+    }
+</div>

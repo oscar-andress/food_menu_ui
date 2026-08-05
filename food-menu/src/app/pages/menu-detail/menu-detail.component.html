@@ -1,35 +1,100 @@
 <div class="menu-container">
-  <div *ngIf="loading" class="loading-state">
-    <div class="spinner"></div>
-    <p>Loading your culinary experience...</p>
+
+  <!-- TOP BAR -->
+  <app-top-header
+    [title]="menu()?.menuTitle ?? ''"
+    [showBackButton]="false"
+    [showCartButton]="true"
+    [cartCount]="cartCount()"
+    (cartClick)="goToOrders()">
+  </app-top-header>
+
+  @if(menu()){
+  <!-- HEADER -->
+  <div class="menu-header">
+    <h1>{{ menu()?.menuTitle }}</h1>
+    <p>{{ menu()?.menuDescription }}</p>
   </div>
 
-  <div *ngIf="error" class="error-state">
-    <div class="error-icon">⚠️</div>
-    <p>{{ error }}</p>
+  <!-- FOOD TYPES -->
+  <div class="food-types">
+    @for (foodType of menu()?.foodTypes; track foodType.foodTypeId) {
+    <button (click)="selectType(foodType.foodTypeId)" [class.active]="foodType.foodTypeId === selectedFoodTypeId()">
+      {{ foodType.foodTypeName }}
+    </button>
+    }
+
   </div>
 
-  <div *ngIf="menu" class="menu-content">
-    <header class="menu-header">
-      <h1 class="menu-title">{{ menu.menuTitle }}</h1>
-      <p class="menu-description">{{ menu.menuDescription }}</p>
-      <p class="menu-date">Created on: {{ menu.menuCreatedAt | date:'mediumDate' }}</p>
-    </header>
+  <app-grid
+    variant="food-client">
+    @if (foods()) {
+      @for (food of foods()!.content; track food.foodId) {
+        <app-card
+          variant="food-client"
+          [altName]="food.foodName"
+          [name]="food.foodName"
+          [items]="getfoodIngredientNames(food.ingredients)"
+          [price]="food.foodPrice"
+          (onAddToCart)="addToCart(food)">
+        </app-card>
+      }
+    }
+  </app-grid>
+  @if (!isLoading() && currentPage() < totalPages()) {
+    <div 
+      appInfiniteScrollDirective 
+      (scrolled)="tryLoad()">
+    </div>
+  }
 
-    <main class="menu-items">
-      <h2 class="section-title">Explore Our Categories</h2>
-      <div class="grid-layout">
-        <div class="food-card" *ngFor="let foodType of menu.foodTypes; let i = index" [style.animationDelay]="(i * 0.1) + 's'">
-          <div class="card-icon">
-            <!-- abstract geometric icon, very modern looking -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-4m0 0V5m0 12h4m-4 0H8m4-12h4m-4 0H8"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-          </div>
-          <h3 class="food-type-name">{{ foodType.foodTypeName }}</h3>
+  <!-- FOOD-ITEMS -->
+  <!-- <div class="food-items">
+    @if (foods()) {
+      @for (food of foods()!.content; track food.foodId; let last = $last) {
+      <div class="food-card" [attr.data-last]="last ? true : null">
+
+        <div style="position: relative;">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" />
+          @if (true) {
+          <span class="badge">
+            {{ "BADGE" }}
+          </span>
+          }
         </div>
+
+        <div class="food-content">
+          <div class="food-header">
+            <span class="food-title">{{ food.foodName }}</span>
+            <span class="food-price">${{ food.foodPrice }}</span>
+          </div>
+          <div class="ingredients">
+            @for (ingredient of food.ingredients; track ingredient.ingredientId) {
+            <span class="ingredient-chip">
+              {{ ingredient.ingredientName }}
+            </span>
+            }
+          </div>
+           <app-btn
+            class="add-to-cart-btn"
+            [icon]="PlusIcon"
+            (onClick)="addToCart(food)">
+            Agregar
+           </app-btn>
+        </div>
+
       </div>
-    </main>
-  </div>
+      }
+      <div 
+        class="scroll-sentinel" 
+        appInfiniteScrollDirective 
+        (scrolled)="tryLoad()">
+      </div>
+    }
+
+  </div> -->
+  }
+
+  <app-footer [orderCount]="orderCount()"></app-footer>
+
 </div>
