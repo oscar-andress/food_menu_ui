@@ -130,7 +130,7 @@ export class MenuDetailComponent implements OnInit {
   }
 
   goToOrders(): void {
-    this.router.navigate(['/orders']);
+    this.router.navigate(['/menus/orders']);
   }
 
   getfoodIngredientNames(ingredients: Ingredient[]): string[] {
